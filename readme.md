@@ -40,6 +40,16 @@ Creates a new git worktree as a sibling directory under the repository root, on 
 
 Trigger: ask Claude to "create a worktree", "start a branch in a worktree", or "spin up a worktree for X".
 
+### `pr-description`
+
+Writes a PR/MR description and opens the PR with `gh`, `glab` or `bb`, picked from the `origin` remote.
+
+- Puts a short TL;DR on top, then a detailed breakdown the reviewer can skip.
+- Collapses the breakdown in `<details>` on GitHub and GitLab. Bitbucket escapes HTML, so there it goes under a horizontal rule in a blockquote.
+- Shows you the title and description and waits for your OK before opening the PR.
+
+Trigger: ask Claude to "open a PR", "write a PR description", or invoke `/pr-description`.
+
 ## Installation
 
 **Prerequisites:** Claude Code with plugin support (`claude plugin` CLI available).
@@ -80,4 +90,5 @@ All skills are invoked automatically when Claude detects the intent, or explicit
 /commit-message     — stage your changes first, then invoke
 /squash-to-main     — run from the feature branch you want to squash
 /create-worktree    — run from anywhere in the repo; describe the work to create the branch
+/pr-description     — run from the branch you want to open a PR for
 ```
