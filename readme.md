@@ -50,6 +50,16 @@ Writes a PR/MR description and opens the PR with `gh`, `glab` or `bb`, picked fr
 
 Trigger: ask Claude to "open a PR", "write a PR description", or invoke `/pr-description`.
 
+### `pane`
+
+Reads the output of a command you ran yourself in a neighbouring [Rex](https://www.superlogical.com/rex/docs/what-is-rex) shell pane, so you don't have to paste it.
+
+- Captures the tail of every shell pane in Claude's tab, skipping editors and other full-screen programs.
+- If the command passed and it was a human step in a plan, ticks the step and updates the progress line.
+- If it failed, quotes the error and investigates.
+
+Trigger: tell Claude to "see the output in the pane", "check the pane", or invoke `/pane`.
+
 ## Installation
 
 **Prerequisites:** Claude Code with plugin support (`claude plugin` CLI available).
@@ -91,4 +101,5 @@ All skills are invoked automatically when Claude detects the intent, or explicit
 /squash-to-main     — run from the feature branch you want to squash
 /create-worktree    — run from anywhere in the repo; describe the work to create the branch
 /pr-description     — run from the branch you want to open a PR for
+/pane               — run after a command finishes (or stalls) in your shell pane
 ```
