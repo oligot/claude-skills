@@ -1,13 +1,13 @@
 {
   "name": "claude-skills",
   "owner": { "name": "Olivier Ligot" },
-  "metadata": { "description": "Personal Claude Code skills", "version": "1.2.0" },
+  "metadata": { "description": "Personal Claude Code skills", "version": "1.3.0" },
   "plugins": [
     {
       "name": "user-skills",
       "source": { "source": "url", "url": "https://github.com/oligot/claude-skills.git" },
       "description": "Personal Claude Code skills",
-      "version": "1.2.0"
+      "version": "1.3.0"
     }
   ]
 }

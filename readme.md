@@ -50,6 +50,16 @@ Writes a PR/MR description and opens the PR with `gh`, `glab` or `bb`, picked fr
 
 Trigger: ask Claude to "open a PR", "write a PR description", or invoke `/pr-description`.
 
+### `address-review-comments`
+
+Goes through the review comments on the current branch's PR/MR, from people or review bots, and applies only the ones that hold up.
+
+- Fetches the comments with `gh`, `glab` or `bb`, picked from the `origin` remote.
+- Checks each comment against the current code before changing anything: apply, apply differently, skip or ask.
+- Runs the tests, then reports a verdict and a reason per comment. Doesn't commit, reply or resolve threads unless asked.
+
+Trigger: ask Claude to "address the review comments", "fix what the reviewer found", or invoke `/address-review-comments`.
+
 ### `pane`
 
 Reads the output of a command you ran yourself in a neighbouring [Rex](https://www.superlogical.com/rex/docs/what-is-rex) shell pane, so you don't have to paste it.
@@ -101,5 +111,6 @@ All skills are invoked automatically when Claude detects the intent, or explicit
 /squash-to-main     — run from the feature branch you want to squash
 /create-worktree    — run from anywhere in the repo; describe the work to create the branch
 /pr-description     — run from the branch you want to open a PR for
+/address-review-comments — run from the branch whose PR has comments
 /pane               — run after a command finishes (or stalls) in your shell pane
 ```
